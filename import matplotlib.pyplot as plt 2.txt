@@ -1,0 +1,16 @@
+import matplotlib.pyplot as plt
+
+# Box Plot is not suitable for categorical data like 'BookID'.
+# Instead, we can visualize the frequency of each BookID using a bar chart.
+
+plt.figure(figsize=(12, 6))
+book_id_counts = df2['BookID'].dropna().value_counts()
+
+# Display only top 20 or adjust as needed for readability
+book_id_counts.head(20).plot(kind='bar')
+plt.xlabel('BookID')
+plt.ylabel('Frequency')
+plt.title('Top 20 Most Frequent BookIDs – Transactions Dataset')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+plt.show()

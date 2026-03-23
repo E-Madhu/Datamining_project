@@ -1,0 +1,6 @@
+plt.figure()
+plt.scatter(merged_df['TotalCopies'], merged_df['Delay_Days'])
+plt.xlabel('Total Copies')
+plt.ylabel('Delay Days')
+plt.title('Scatter Plot: Total Copies vs Delay Days')
+plt.show()

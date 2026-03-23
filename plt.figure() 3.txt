@@ -1,0 +1,6 @@
+plt.figure()
+plt.scatter(range(len(df2_cleaned)), df2_cleaned['Delay_Days'])
+plt.xlabel('Transaction Index')
+plt.ylabel('Delay Days')
+plt.title('Scatter Plot of Delay Days (After Cleaning)')
+plt.show()

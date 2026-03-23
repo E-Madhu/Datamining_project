@@ -1,0 +1,7 @@
+plt.figure()
+merged_df.boxplot(column='Delay_Days', by='Transaction_Level')
+plt.xlabel('Transaction Level')
+plt.ylabel('Delay Days')
+plt.title('Box Plot of Delay Days by Transaction Level')
+plt.suptitle('')
+plt.show()

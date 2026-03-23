@@ -1,0 +1,5 @@
+plt.figure()
+plt.boxplot(merged_df['Delay_Days'].dropna())
+plt.ylabel('Delay Days')
+plt.title('Box Plot of Delay Days – Merged Dataset')
+plt.show()

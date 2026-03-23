@@ -1,0 +1,8 @@
+import matplotlib.pyplot as plt
+
+# Box Plot
+plt.figure()
+plt.boxplot(df1['TotalCopies'])
+plt.ylabel('Total Copies')
+plt.title('Box Plot of Total Copies – Books Dataset')
+plt.show()

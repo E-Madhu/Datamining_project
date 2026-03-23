@@ -1,0 +1,12 @@
+# Convert dates
+df2_cleaned['IssueDate'] = pd.to_datetime(df2_cleaned['IssueDate'], dayfirst=True)
+df2_cleaned['ReturnDate'] = pd.to_datetime(df2_cleaned['ReturnDate'], dayfirst=True)
+
+df2_cleaned['Delay_Days'] = (
+    df2_cleaned['ReturnDate'] - df2_cleaned['IssueDate']
+).dt.days
+
+plt.figure()
+plt.boxplot(df2_cleaned['Delay_Days'])
+plt.ylabel('Delay Days')
+plt.title('Box Plot of Delay Days (After Cleaning)')

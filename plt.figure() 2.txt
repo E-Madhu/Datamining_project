@@ -1,0 +1,7 @@
+plt.figure()
+plt.scatter(pd.to_datetime(df2['IssueDate'], dayfirst=True),
+            pd.to_datetime(df2['ReturnDate'], dayfirst=True))
+plt.xlabel('Issue Date')
+plt.ylabel('Return Date')
+plt.title('Scatter Plot: Issue Date vs Return Date')
+plt.show()

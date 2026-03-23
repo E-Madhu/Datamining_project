@@ -1,0 +1,6 @@
+plt.figure()
+plt.scatter(df1.index, df1['TotalCopies'])
+plt.xlabel('Book Index')
+plt.ylabel('Total Copies')
+plt.title('Scatter Plot – Book Index vs Total Copies')
+plt.show()

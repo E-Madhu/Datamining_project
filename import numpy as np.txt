@@ -1,0 +1,82 @@
+import numpy as np
+import pandas as pd
+
+# -------------------------------
+# Dataset 1: Books Dataset
+# -------------------------------
+df1 = pd.read_csv("/content/Books_Dataset.csv")
+print(df1)
+
+# -------------------------------
+# Dataset 2: Transactions Dataset
+# -------------------------------
+df2 = pd.read_csv("/content/Transactions_Dataset_With_Nulls.csv")
+print(df2)
+
+# -------------------------------
+# Before Cleaning (BookID has NULL values)
+# -------------------------------
+before_cleaning = df2['BookID']     # contains NaN values
+print(before_cleaning)
+
+# -------------------------------
+# After Cleaning (remove NULL BookID)
+# -------------------------------
+after_cleaning = df2['BookID'].dropna()
+print(after_cleaning)
+
+# -------------------------------
+# Remove rows with NULL BookID
+# -------------------------------
+df2_cleaned = df2.dropna(subset=['BookID']).copy()
+
+# -------------------------------
+# Merging datasets on BookID
+# -------------------------------
+merged_df = pd.merge(df1, df2_cleaned, on='BookID', how='inner')
+
+""" merging of datasets """
+
+# -------------------------------
+# Convert dates to datetime
+# -------------------------------
+merged_df['IssueDate'] = pd.to_datetime(merged_df['IssueDate'])
+merged_df['ReturnDate'] = pd.to_datetime(merged_df['ReturnDate'])
+
+# -------------------------------
+# Calculate Delay Days
+# -------------------------------
+merged_df['Delay_Days'] = (merged_df['ReturnDate'] - merged_df['IssueDate']).dt.days
+
+# -------------------------------
+# Define Transaction Level
+# -------------------------------
+def transaction_level(row):
+    if row['Delay_Days'] <= 7:
+        return 'Fast Return'
+    elif row['Delay_Days'] <= 14:
+        return 'Normal Return'
+    else:
+        return 'Late Return'
+
+merged_df['Transaction_Level'] = merged_df.apply(transaction_level, axis=1)
+
+# -------------------------------
+# Ranking based on Transaction Level
+# -------------------------------
+rank_map = {
+    'Fast Return': 1,
+    'Normal Return': 2,
+    'Late Return': 3
+}
+
+merged_df['Rank'] = merged_df['Transaction_Level'].map(rank_map)
+
+merged_df = merged_df.sort_values('Rank')
+
+# -------------------------------
+# Save Final Output
+# -------------------------------
+merged_df.to_csv('final_library_transaction_analysis.csv', index=False)
+
+print(merged_df)

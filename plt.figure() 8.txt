@@ -1,0 +1,6 @@
+plt.figure()
+plt.scatter(merged_df['Rank'], merged_df['Delay_Days'])
+plt.xlabel('Rank (1 = Fast, 3 = Late)')
+plt.ylabel('Delay Days')
+plt.title('Scatter Plot of Rank vs Delay Days')
+plt.show()
